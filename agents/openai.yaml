@@ -1,0 +1,4 @@
+interface:
+  display_name: "CR 审计 Skill"
+  short_description: "可复制的 CR skill，负责规则加载、仓库评审、结果标准化、可选 GitLab 评论发布与执行记录"
+  default_prompt: "Use $cr-review to review a prepared repository context or the current local repository, apply repository-specific rules, produce a structured review result, optionally publish GitLab comments when the skill config provides a token, and persist execution records."

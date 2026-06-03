@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reviewMode",
+    "overall",
+    "summary",
+    "risk",
+    "scope",
+    "findings",
+    "nextAction",
+    "repositoryInsights",
+    "evidence"
+  ],
+  "properties": {
+    "reviewMode": {
+      "type": "string",
+      "enum": ["mr-diff", "mr-impact", "repo-flow"]
+    },
+    "overall": {
+      "type": "string",
+      "enum": ["approve", "comment", "block"]
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "risk": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "scope": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "findings": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "title", "file", "reason", "suggestion", "line", "endLine", "lineSide"],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": ["P0", "P1", "P2", "P3"]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "file": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "suggestion": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "line": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "endLine": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lineSide": {
+            "type": "string",
+            "enum": ["new", "old", "none"]
+          }
+        }
+      }
+    },
+    "nextAction": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "repositoryInsights": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "maxLength": 500
+      }
+    }
+  }
+}

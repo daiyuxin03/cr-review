@@ -1,0 +1,27 @@
+{
+  "reviewRuntime": {
+    "dataDir": "./data/features/cr/runtime",
+    "repoCacheDir": "./data/repos-cache",
+    "knowledgeBasesDir": "./knowledge-bases",
+    "gitlabApiBasePath": "/api/v4",
+    "gitlabTokenEnv": "GITLAB_TOKEN",
+    "gitlabDnsTimeoutMs": 2500,
+    "preferredCloneProtocol": "https",
+    "maxDiffChars": 20000,
+    "maxChangedFiles": 40,
+    "maxKnowledgeChars": 12000,
+    "maxKnowledgeItems": 8,
+    "enableRepoLocalProfile": true,
+    "repoProfileFilenames": [
+      ".cr-skill/profile.json"
+    ],
+    "maxInlineCommentCount": 6,
+    "publishSummaryNote": true,
+    "publishInlineComments": true,
+    "executionRecordDirName": "jobs",
+    "lockDirName": "locks",
+    "repoLockTimeoutMs": 120000,
+    "repoLockRetryMs": 300,
+    "repoLockStaleMs": 1800000
+  }
+}
